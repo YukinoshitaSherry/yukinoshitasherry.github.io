@@ -1,3 +1,6 @@
+// 已有讨论按编号打开，避免同名新讨论把旧评论盖住。
+// 没有记录的新页面仍按路径匹配。
+- var giscusNumber = giscus_number_for(page) || false
 #giscus-container
 script(
   src="https://giscus.app/client.js"
@@ -5,7 +8,8 @@ script(
   data-repo-id="R_kgDONEFZ0Q"
   data-category="General"
   data-category-id="DIC_kwDONEFZ0c4CmKE4"
-  data-mapping="pathname"
+  data-mapping=giscusNumber ? "number" : "pathname"
+  data-term=giscusNumber
   data-strict="0"
   data-reactions-enabled="1"
   data-emit-metadata="0"
@@ -15,5 +19,3 @@ script(
   crossorigin="anonymous"
   async
 )
-
-
